@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Servicios de Telecom Network Peru: Networking Enterprise, Collaboration, Infraestructura y Cloud.">
+  <meta name="keywords" content="servicios networking, cloud peru, cisco partner, infraestructura TI">
+  <title>Servicios | Telecom Network Peru</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      padding: 100px 60px 70px;
+      background: linear-gradient(135deg, rgba(2,11,24,1) 40%, rgba(10,61,107,0.4) 100%);
+      border-bottom: 1px solid rgba(0,212,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: 'SERVICIOS';
+      position: absolute;
+      right: 40px;
+      bottom: -20px;
+      font-family: var(--font-display);
+      font-size: 8rem;
+      font-weight: 900;
+      color: rgba(0,212,255,0.03);
+      letter-spacing: 8px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ===== CATEGORIES NAV ===== */
+    .cat-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tab {
+      padding: 9px 22px;
+      background: rgba(5,30,56,0.6);
+      border: 1px solid rgba(0,212,255,0.15);
+      border-radius: 30px;
+      color: var(--gris-texto);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cat-tab.active,
+    .cat-tab:hover {
+      background: rgba(0,212,255,0.1);
+      border-color: var(--cyan-accent);
+      color: var(--cyan-accent);
+    }
+
+    /* ===== SERVICE CARDS DETALLADAS ===== */
+    .service-block {
+      margin-bottom: 70px;
+    }
+
+    .service-block-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(0,212,255,0.1);
+    }
+
+    .service-block-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--azul-bright), rgba(0,212,255,0.3));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(0,212,255,0.2);
+      animation: pulseCyan 4s infinite;
+    }
+
+    .service-block-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--blanco);
+      text-transform: uppercase;
+    }
+
+    .service-block-header p {
+      color: var(--gris-texto);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    /* Grid de cards del servicio */
+    .sub-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .sub-card {
+      background: var(--gradiente-card);
+      border: 1px solid rgba(0,212,255,0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .sub-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,212,255,0.3);
+      box-shadow: var(--sombra-card), 0 0 20px rgba(0,212,255,0.15);
+    }
+
+    .sub-card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.85) saturate(0.8);
+      transition: filter 0.4s ease;
+    }
+
+    .sub-card:hover .sub-card-img {
+      filter: brightness(1) saturate(1);
+    }
+
+    .sub-card-body {
+      padding: 22px 24px;
+    }
+
+    .sub-card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--blanco);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .sub-card-body p {
+      font-size: 0.85rem;
+      color: var(--gris-texto);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* ===== PROCESO / STEPS ===== */
+    .proceso {
+      background: linear-gradient(135deg, rgba(5,30,56,0.8), rgba(10,61,107,0.25));
+      border-top: 1px solid rgba(0,212,255,0.08);
+      border-bottom: 1px solid rgba(0,212,255,0.08);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .step-item {
+      text-align: center;
+      position: relative;
+    }
+
+    /* línea conectora */
+    .step-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 28px;
+      right: -15px;
+      width: 30px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(0,212,255,0.4), transparent);
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(15,108,189,0.2);
+      border: 2px solid rgba(0,212,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--cyan-accent);
+      margin: 0 auto 18px;
+    }
+
+    .step-item h4 {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--blanco);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .step-item p {
+      font-size: 0.82rem;
+      color: var(--gris-texto);
+      line-height: 1.6;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .page-hero { padding: 100px 25px 50px; }
+      .page-hero::after { display: none; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .step-item::after { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .sub-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">TN</div>
+      <div class="nav-logo-text">
+        <span>TELECOM NETWORK</span>
+        <span>PERU</span>
+      </div>
+    </a>
+
+    <div class="nav-toggle" onclick="toggleNav()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html" class="activo">Servicios</a></li>
+      <li><a href="multimedia.html">Multimedia</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ===== PAGE HERO ===== -->
+    <div class="page-hero">
+      <span class="section-label">Portafolio Tecnológico</span>
+      <h1 class="section-title">Nuestros <span>Servicios</span></h1>
+      <div class="divider"></div>
+      <p class="section-desc">
+        Soluciones empresariales end-to-end diseñadas para escalar con tu organización.
+        Desde el cableado hasta la nube, somos tu aliado tecnológico.
+      </p>
+    </div>
+
+    <!-- ===== SERVICIOS DETALLADOS ===== -->
+    <section>
+
+      <!-- 1. Networking -->
+      <div class="service-block">
+        <div class="service-block-header">
+          <div class="service-block-icon">🌐</div>
+          <div>
+            <h2>Networking Enterprise</h2>
+            <p>Conectividad de alto rendimiento para entornos corporativos exigentes</p>
+          </div>
+        </div>
+
+        <div class="sub-cards">
+          <div class="sub-card">
+            <img src="imagenes/businessman-pointing-on-widearea-networkwan-260nw-2520489775.webp" alt="Red LAN empresarial" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>LAN / WAN Corporativa</h3>
+              <p>Diseño y despliegue de redes locales y de área amplia con switching Cisco Catalyst y HPE Aruba.</p>
+              <div class="tag-list">
+                <span class="badge">Cisco</span>
+                <span class="badge">Aruba</span>
+                <span class="badge">VLAN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <img src="imagenes/sd-wan-5.webp" alt="SD-WAN" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>SD-WAN</h3>
+              <p>Redes definidas por software para gestión centralizada, failover automático y QoS inteligente.</p>
+              <div class="tag-list">
+                <span class="badge">Viptela</span>
+                <span class="badge">Meraki</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <img src="imagenes/114.png" alt="Seguridad de red" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>Seguridad Perimetral</h3>
+              <p>Firewalls Next-Gen, IPS/IDS y segmentación de red con Fortinet, Palo Alto y Cisco ASA.</p>
+              <div class="tag-list">
+                <span class="badge">Fortinet</span>
+                <span class="badge">Palo Alto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Collaboration -->
+      <div class="service-block">
+        <div class="service-block-header">
+          <div class="service-block-icon">💬</div>
+          <div>
+            <h2>Collaboration</h2>
+            <p>Plataformas unificadas de comunicación para equipos modernos</p>
+          </div>
+        </div>
+
+        <div class="sub-cards">
+          <div class="sub-card">
+            <img src="imagenes/Post-Webex-Suite.png" alt="Cisco Webex" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>Cisco Webex Suite</h3>
+              <p>Implementación y licenciamiento de Webex Meetings, Teams y Contact Center para empresas de todos los tamaños.</p>
+              <div class="tag-list">
+                <span class="badge">Webex</span>
+                <span class="badge">UCaaS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <img src="imagenes/concepto-del-pbx-de-la-nube-telefonía-ip-dispositivo-teléfono-con-el-icono-ejemplo-los-servicios-voip-115016203.webp" alt="Telefonía IP" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>Telefonía IP</h3>
+              <p>Centralitas virtuales, troncales SIP, endpoints IP y movilidad empresarial con CUCM y Cisco BE6000.</p>
+              <div class="tag-list">
+                <span class="badge">CUCM</span>
+                <span class="badge">SIP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <img src="imagenes/sala-de-reuniones.jpg" alt="Salas de videoconferencia" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>Salas de Reunión</h3>
+              <p>Equipamiento y diseño de salas de videoconferencia profesionales con Cisco Room Kits y pantallas interactivas.</p>
+              <div class="tag-list">
+                <span class="badge">Room Kit</span>
+                <span class="badge">AV</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Infraestructura -->
+      <div class="service-block">
+        <div class="service-block-header">
+          <div class="service-block-icon">🏗️</div>
+          <div>
+            <h2>Infraestructura Tecnológica</h2>
+            <p>La base sólida sobre la que construimos tu transformación digital</p>
+          </div>
+        </div>
+
+        <div class="sub-cards">
+          <div class="sub-card">
+            <img src="imagenes/electricista-masculino-que-trabaja-panel-electrico-electricista-femenino-mono_169016-67419.avif" alt="Cableado estructurado" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>Cableado Estructurado</h3>
+              <p>Instalación certificada Cat6A y fibra óptica OS2 bajo estándares TIA-568 y ISO 11801.</p>
+              <div class="tag-list">
+                <span class="badge">Cat6A</span>
+                <span class="badge">Fibra</span>
+                <span class="badge">TIA-568</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <img src="imagenes/premium_photo-1664297989345-f4ff2063b212.avif" alt="Servidores" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>Servidores y Storage</h3>
+              <p>Implementación HPE ProLiant, Dell PowerEdge y soluciones SAN/NAS con NetApp y HPE Nimble.</p>
+              <div class="tag-list">
+                <span class="badge">HPE</span>
+                <span class="badge">Dell</span>
+                <span class="badge">SAN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <img src="imagenes/blogdatacenter2-1024x683.webp" alt="Data Center" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>Data Center</h3>
+              <p>Diseño y construcción de centros de datos Tier II y III: UPS, cooling, generadores y monitoreo ambiental.</p>
+              <div class="tag-list">
+                <span class="badge">Tier III</span>
+                <span class="badge">UPS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Cloud -->
+      <div class="service-block">
+        <div class="service-block-header">
+          <div class="service-block-icon">☁️</div>
+          <div>
+            <h2>Soluciones Cloud</h2>
+            <p>Lleva tu empresa a la nube con estrategia, seguridad y ahorro de costos</p>
+          </div>
+        </div>
+
+        <div class="sub-cards">
+          <div class="sub-card">
+            <img src="imagenes/Banner-Image-AWS-vs-Azure.jpg" alt="Amazon Web Services" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>AWS / Azure</h3>
+              <p>Arquitectura, migración y optimización de cargas de trabajo en la nube pública con arquitectos certificados.</p>
+              <div class="tag-list">
+                <span class="badge">AWS</span>
+                <span class="badge">Azure</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <img src="imagenes/nube-hibrida.jpg" alt="Nube híbrida" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>Nube Híbrida</h3>
+              <p>Integración de infraestructura on-premise con servicios cloud mediante VPN site-to-site y Direct Connect.</p>
+              <div class="tag-list">
+                <span class="badge">VMware</span>
+                <span class="badge">HCI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <img src="imagenes/disasterRecovery_448646108_400.jpg" alt="Backup y DR" class="sub-card-img">
+            <div class="sub-card-body">
+              <h3>Backup & Disaster Recovery</h3>
+              <p>Planes de continuidad del negocio con RPO/RTO definidos. Soluciones Veeam, Commvault y Zerto.</p>
+              <div class="tag-list">
+                <span class="badge">Veeam</span>
+                <span class="badge">DR Plan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== PROCESO ===== -->
+    <section class="proceso">
+      <div class="section-header" style="text-align:center;">
+        <span class="section-label">Cómo trabajamos</span>
+        <h2 class="section-title">Nuestro <span>Proceso</span></h2>
+        <div class="divider" style="margin: 16px auto;"></div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <h4>Diagnóstico</h4>
+          <p>Evaluamos tu infraestructura actual e identificamos brechas y oportunidades de mejora.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <h4>Diseño</h4>
+          <p>Elaboramos un plan técnico detallado, presupuesto y cronograma ajustado a tus metas.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <h4>Implementación</h4>
+          <p>Desplegamos la solución con ingenieros certificados minimizando el impacto operativo.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">04</div>
+          <h4>Soporte</h4>
+          <p>Monitoreo continuo, mantenimiento preventivo y soporte 24/7 para tu tranquilidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section style="text-align:center;">
+      <span class="section-label">Da el siguiente paso</span>
+      <h2 class="section-title">¿Necesitas una <span>Solución a Medida</span>?</h2>
+      <p class="section-desc" style="margin: 0 auto 36px;">
+        Nuestro equipo evaluará tu caso sin costo ni compromiso.
+      </p>
+      <a href="contacto.html" class="btn-primary">Solicitar Evaluación Gratuita</a>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">TN</div>
+          <div class="nav-logo-text">
+            <span>TELECOM NETWORK</span>
+            <span>PERU</span>
+          </div>
+        </a>
+        <p>Empresa peruana especializada en soluciones de tecnología empresarial.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="multimedia.html">Multimedia</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:ventas@telecomnetworkperu.com">ventas@telecomnetworkperu.com</a></li>
+          <li><a href="tel:+51014001234">(01) 400-1234</a></li>
+          <li><a href="contacto.html">Lima, Perú</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Telecom Network Peru S.A.C. — Todos los derechos reservados</p>
+      <p>RUC: 20XXXXXXXXX</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

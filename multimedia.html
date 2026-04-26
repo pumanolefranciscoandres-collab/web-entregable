@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Multimedia de Telecom Network Peru: galería de proyectos, video corporativo y casos de éxito.">
+  <meta name="keywords" content="galería networking, casos éxito peru, video corporativo tecnología">
+  <title>Multimedia | Telecom Network Peru</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      padding: 100px 60px 70px;
+      background: linear-gradient(135deg, rgba(2,11,24,1) 40%, rgba(10,61,107,0.4) 100%);
+      border-bottom: 1px solid rgba(0,212,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: 'MEDIA';
+      position: absolute;
+      right: 40px;
+      bottom: -20px;
+      font-family: var(--font-display);
+      font-size: 8rem;
+      font-weight: 900;
+      color: rgba(0,212,255,0.03);
+      letter-spacing: 8px;
+      pointer-events: none;
+    }
+
+    /* ===== VIDEO SECTION ===== */
+    .video-section {
+      background: linear-gradient(135deg, rgba(5,30,56,0.7), rgba(2,11,24,1));
+      border-bottom: 1px solid rgba(0,212,255,0.08);
+    }
+
+    .video-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .video-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(0,212,255,0.2);
+      border: 1px solid rgba(0,212,255,0.2);
+      background: black;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      border-radius: var(--radius-lg);
+    }
+
+    .video-info h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--blanco);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .video-info p {
+      color: var(--gris-texto);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .video-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .video-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--gris-texto);
+    }
+
+    .video-meta-item span:first-child {
+      color: var(--cyan-accent);
+      font-size: 1rem;
+    }
+
+    /* ===== GALERÍA / SLIDER ===== */
+    .galeria-section { text-align: center; }
+
+    .slider-label {
+      display: inline-block;
+      margin-bottom: 30px;
+    }
+
+    /* ===== GRID GALERÍA ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 14px;
+      margin-top: 50px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: 1px solid rgba(0,212,255,0.1);
+    }
+
+    /* Item grande */
+    .gallery-item.large {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease, filter 0.4s ease;
+      filter: brightness(0.75) saturate(0.7);
+    }
+
+    .gallery-item.large img {
+      height: 414px;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.95) saturate(1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2,11,24,0.85) 0%, transparent 50%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay-text h4 {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--blanco);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .gallery-overlay-text p {
+      font-size: 0.75rem;
+      color: var(--cyan-accent);
+      letter-spacing: 1.5px;
+    }
+
+    /* ===== CASOS DE ÉXITO ===== */
+    .casos {
+      background: linear-gradient(135deg, rgba(5,30,56,0.6), rgba(10,61,107,0.2));
+      border-top: 1px solid rgba(0,212,255,0.08);
+    }
+
+    .casos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .caso-card {
+      background: var(--gradiente-card);
+      border: 1px solid rgba(0,212,255,0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .caso-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,212,255,0.3);
+      box-shadow: var(--sombra-card), var(--sombra-cyan);
+    }
+
+    .caso-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      filter: brightness(0.7) saturate(0.6);
+      transition: filter 0.4s;
+    }
+
+    .caso-card:hover .caso-img {
+      filter: brightness(0.9) saturate(0.9);
+    }
+
+    .caso-body {
+      padding: 24px;
+    }
+
+    .caso-body .badge {
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .caso-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--blanco);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .caso-body p {
+      font-size: 0.85rem;
+      color: var(--gris-texto);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .caso-stat {
+      display: flex;
+      gap: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .caso-stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .caso-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--cyan-accent);
+    }
+
+    .caso-stat-label {
+      font-size: 0.72rem;
+      color: var(--gris-texto);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .page-hero { padding: 100px 25px 50px; }
+      .page-hero::after { display: none; }
+
+      .video-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-item.large {
+        grid-column: span 2;
+      }
+
+      .gallery-item.large img {
+        height: 240px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-item.large {
+        grid-column: span 1;
+      }
+      .gallery-item.large img { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">TN</div>
+      <div class="nav-logo-text">
+        <span>TELECOM NETWORK</span>
+        <span>PERU</span>
+      </div>
+    </a>
+
+    <div class="nav-toggle" onclick="toggleNav()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="multimedia.html" class="activo">Multimedia</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ===== PAGE HERO ===== -->
+    <div class="page-hero">
+      <span class="section-label">Galería & Media</span>
+      <h1 class="section-title">Nuestro <span>Trabajo</span> en Imágenes</h1>
+      <div class="divider"></div>
+      <p class="section-desc">
+        Proyectos reales, resultados concretos. Conoce nuestras implementaciones
+        en empresas y organizaciones a lo largo del Perú.
+      </p>
+    </div>
+
+    <!-- ===== VIDEO CORPORATIVO ===== -->
+    <section class="video-section">
+      <div class="video-layout">
+
+        <div class="video-wrapper">
+  <iframe
+    width="100%"
+    height="415"
+    src="https://www.youtube.com/embed/Xmhf-5y7zds"
+    title="Conectando Empresas al Futuro – Telecom Network Peru"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+    style="display:block; border-radius: var(--radius-lg);">
+  </iframe>
+</div>
+
+        <div class="video-info">
+          <span class="section-label">Video Corporativo</span>
+          <h2>Conectando Empresas al Futuro</h2>
+          <div class="divider"></div>
+          <p>
+            Conoce cómo Telecom Network Peru transforma la infraestructura tecnológica
+            de organizaciones en todo el país. Desde redes corporativas hasta soluciones
+            cloud, somos el aliado que tu empresa necesita.
+          </p>
+          <div class="video-meta">
+            <div class="video-meta-item">
+              <span>📍</span>
+              <span>Proyectos en Lima, Trujillo, Arequipa y más ciudades del Perú</span>
+            </div>
+            <div class="video-meta-item">
+              <span>🏆</span>
+              <span>Partner Certificado Cisco Gold y HPE Platinum</span>
+            </div>
+            <div class="video-meta-item">
+              <span>📅</span>
+              <span>Más de 12 años entregando resultados</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== SLIDER AUTOMATICO ===== -->
+    <section class="galeria-section">
+      <div class="section-header">
+        <span class="section-label">Nuestros Proyectos</span>
+        <h2 class="section-title">Galería de <span>Instalaciones</span></h2>
+        <div class="divider"></div>
+        <p class="section-desc">
+          Implementaciones reales en entornos corporativos, data centers e infraestructura crítica.
+        </p>
+      </div>
+
+      <!-- Slider adaptado del código base -->
+      <div class="slider-wrap">
+        <div class="slider-track">
+          <img src="imagenes/Redes-LAN-y-WLAN.jpg" alt="Implementación de red corporativa">
+          <img src="imagenes/instalacion-de-cableado-estructurado-2.webp" alt="Instalación de cableado estructurado">
+          <img src="imagenes/google-cloud-datacenter-2-990x660-990x480.jpg" alt="Centro de datos">
+          <img src="imagenes/01-4.png" alt="Sala de videoconferencia">
+          <img src="imagenes/network-hardware-telecommunication-technologies-server-260nw-2341453727.webp" alt="Equipos de red">
+          <img src="imagenes/vouch-sistema-de-monitorización-inteligente-para-el-hogar-potenciado-por-ia-426651994.webp" alt="Monitoreo de red">
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== GALERÍA GRID ===== -->
+    <section>
+      <div class="section-header">
+        <span class="section-label">Portfolio Visual</span>
+        <h2 class="section-title">Instalaciones <span>Destacadas</span></h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="gallery-grid">
+
+        <div class="gallery-item large">
+          <img src="imagenes/centro.png" alt="Centro de datos Tier III Lima">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Data Center Corporativo</h4>
+              <p>Implementación Tier III · Lima</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="imagenes/red lan.webp" alt="Red LAN">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Core Switching</h4>
+              <p>Networking Enterprise</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="imagenes/sala de reuniones.jpg" alt="Sala de reuniones">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Sala de Colaboración</h4>
+              <p>Cisco Room Kit Pro</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="imagenes/cables estructurados.jpg" alt="Cableado estructurado">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Cableado Cat6A</h4>
+              <p>Certificado TIA-568</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="imagenes/seguridad de rd.webp" alt="Seguridad de red">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Seguridad Perimetral</h4>
+              <p>Fortinet Next-Gen</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="imagenes/servidores hpe.webp" alt="Servidores HPE">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">
+              <h4>Infraestructura HPE</h4>
+              <p>ProLiant + Nimble Storage</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== CASOS DE ÉXITO ===== -->
+    <section class="casos">
+      <div class="section-header">
+        <span class="section-label">Resultados reales</span>
+        <h2 class="section-title">Casos de <span>Éxito</span></h2>
+        <div class="divider"></div>
+        <p class="section-desc">
+          Empresas que confiaron en Telecom Network Peru y transformaron su infraestructura.
+        </p>
+      </div>
+
+      <div class="casos-grid">
+
+        <div class="caso-card">
+          <img src="imagenes/imagen_banca_empresarial.jpg" alt="Proyecto bancario" class="caso-img">
+          <div class="caso-body">
+            <span class="badge">Sector Financiero</span>
+            <h3>Red Corporativa Bancaria</h3>
+            <p>Modernización completa de la red LAN/WAN de 45 sucursales a nivel nacional con SD-WAN Cisco Viptela.</p>
+            <div class="caso-stat">
+              <div class="caso-stat-item">
+                <span class="caso-stat-num">45</span>
+                <span class="caso-stat-label">Sucursales</span>
+              </div>
+              <div class="caso-stat-item">
+                <span class="caso-stat-num">99.9<span style="font-size:0.9rem">%</span></span>
+                <span class="caso-stat-label">Uptime</span>
+              </div>
+              <div class="caso-stat-item">
+                <span class="caso-stat-num">3x</span>
+                <span class="caso-stat-label">Velocidad</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="caso-card">
+          <img src="imagenes/Portada-datacenter.jpg" alt="Proyecto minero" class="caso-img">
+          <div class="caso-body">
+            <span class="badge">Sector Minero</span>
+            <h3>Data Center en Zona Remota</h3>
+            <p>Despliegue de infraestructura tecnológica crítica en un campamento minero a 4,200 msnm en Puno.</p>
+            <div class="caso-stat">
+              <div class="caso-stat-item">
+                <span class="caso-stat-num">4,200</span>
+                <span class="caso-stat-label">msnm</span>
+              </div>
+              <div class="caso-stat-item">
+                <span class="caso-stat-num">72h</span>
+                <span class="caso-stat-label">Deploy</span>
+              </div>
+              <div class="caso-stat-item">
+                <span class="caso-stat-num">Tier<span style="font-size:0.9rem">II</span></span>
+                <span class="caso-stat-label">Certificación</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="caso-card">
+          <img src="imagenes/colaboracion unificada.avif" alt="Proyecto gobierno" class="caso-img">
+          <div class="caso-body">
+            <span class="badge">Sector Público</span>
+            <h3>Colaboración Unificada</h3>
+            <p>Implementación de plataforma Webex y telefonía IP para una institución gubernamental con 1,200 usuarios.</p>
+            <div class="caso-stat">
+              <div class="caso-stat-item">
+                <span class="caso-stat-num">1,200</span>
+                <span class="caso-stat-label">Usuarios</span>
+              </div>
+              <div class="caso-stat-item">
+                <span class="caso-stat-num">40<span style="font-size:0.9rem">%</span></span>
+                <span class="caso-stat-label">Ahorro</span>
+              </div>
+              <div class="caso-stat-item">
+                <span class="caso-stat-num">6</span>
+                <span class="caso-stat-label">Sedes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">TN</div>
+          <div class="nav-logo-text">
+            <span>TELECOM NETWORK</span>
+            <span>PERU</span>
+          </div>
+        </a>
+        <p>Empresa peruana especializada en soluciones de tecnología empresarial.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="multimedia.html">Multimedia</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:ventas@telecomnetworkperu.com">ventas@telecomnetworkperu.com</a></li>
+          <li><a href="tel:+51014001234">(01) 400-1234</a></li>
+          <li><a href="contacto.html">Lima, Perú</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Telecom Network Peru S.A.C. — Todos los derechos reservados</p>
+      <p>RUC: 20XXXXXXXXX</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>
